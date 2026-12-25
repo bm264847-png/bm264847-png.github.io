@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kenneth Burger</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Kenneth Burger, Ankara: walk in, pick a chair, see the six burgers and write your own ticket.">
+<meta name="theme-color" content="#050303">
+<link rel="icon" href="assets/logo128.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<link rel="stylesheet" href="css/main.css"><link rel="stylesheet" href="css/menu.css">
+</head>
+<body>
+<a class="skip" href="#burgers" data-t="skipTo">Skip to the burgers</a>
+<header class="nav">
+  <a class="brand" href="#top"><img src="assets/logo128.webp" alt="" width="42" height="42"><span>Kenneth Burger</span></a>
+  <nav aria-label="Site"><button type="button" id="lang" aria-label="Türkçe">TR</button><a href="menu.html" id="openmenu" data-t="menu">Menu</a><a href="#ticket" class="count"><span data-t="ticket">Ticket</span> <b id="count">0</b></a></nav>
+</header>
+<main>
+<section class="open" id="top" aria-label="Kenneth Burger">
+  <div class="room" id="room"></div>
+  <video id="film" muted playsinline preload="auto" disablepictureinpicture tabindex="-1" aria-hidden="true"></video>
+  <div class="view" id="view" hidden><img alt=""></div>
+  <div class="lines"><h1 class="big ln on" id="l1" data-h="l1">The grill<br>is lit.</h1><p class="big ln" id="l2" data-h="l2">Come<br>on in.</p><div class="ln" id="l3"><h2 class="big" data-h="l3">Pick a chair.</h2><p data-t="l3p">Tap one and see the view from it.</p></div></div>
+  <button type="button" class="btn go" id="go" data-t="enter">Come in</button>
+  <button type="button" class="ghost" id="skip" data-t="skip" hidden>Skip</button>
+  <div class="seatcard" id="seatcard" hidden><p class="big" id="seatname"></p><p data-t="noReserve">This does not reserve the table.</p><div class="row"><button type="button" class="btn" id="keep"></button><button type="button" class="ghost" id="stand" data-t="stand">Stand up</button></div></div>
+</section>
+
+<div class="tape" aria-hidden="true"><div id="tape"></div></div>
+
+<section class="fire" id="burgers">
+  <h2 class="big rise"><span data-t="b1">Six ways</span><span class="hot" data-t="b2">to stack.</span></h2>
+  <div class="show">
+    <button type="button" class="pic" id="pic"><span class="frame"><video id="bfilm" muted loop playsinline preload="none" disablepictureinpicture tabindex="-1"></video><img class="po" id="po" alt=""><img class="ov" id="ov1" alt="" hidden><img class="ov" id="ov2" alt="" hidden><span id="labels" aria-hidden="true"></span><span class="slam" id="slam" aria-hidden="true"></span></span><span class="wait" data-t="loading">Lighting the coals</span></button>
+    <div class="side">
+      <div class="who"><h3 id="bname"></h3><p id="bing"></p></div>
+      <div class="sizes" role="radiogroup" id="sizes"></div>
+      <div class="buy"><p class="price"><b id="bprice"></b><span id="bkcal"></span></p><button type="button" class="btn" id="add" data-t="add">Stamp my ticket</button></div>
+      <div class="picks" id="picks" role="group"></div>
+      <a class="ghost all" href="menu.html" id="openmenu2" data-t="allH">See the whole menu</a>
+    </div>
+  </div>
+</section>
+
+<section class="write" id="ticket">
+  <div class="say"><h2 class="big rise"><span data-t="t1">Write your</span><span class="hot" data-t="t2">own ticket.</span></h2><p data-t="tP">Tap a box and it gets stamped. Show the ticket at the counter.</p></div>
+  <div class="paper" id="paper"></div>
+</section>
+
+<section class="wall" id="look">
+  <h2 class="big rise"><span data-t="w1">Have</span><span class="hot" data-t="w2">a look.</span></h2>
+  <div class="tiles"><img class="t1" src="assets/g_front.webp" alt="" loading="lazy" decoding="async" width="800" height="1100"><img class="t2" src="assets/g_tray.webp" alt="" loading="lazy" decoding="async" width="900" height="760"><img class="t3" src="assets/g_counter.webp" alt="" loading="lazy" decoding="async" width="800" height="800"><img class="t4" src="assets/g_sauce.webp" alt="" loading="lazy" decoding="async" width="800" height="800"><img class="t5" src="assets/g_room.webp" alt="" loading="lazy" decoding="async" width="1400" height="760"></div>
+</section>
+</main>
+<footer class="last">
+  <p class="big rise"><span data-t="e1">Stop scrolling.</span><span class="hot" data-t="e2">Start eating.</span></p>
+  <address><span data-t="where"></span><span data-t="hours"></span></address><p class="small" data-t="prices"></p><p class="small" data-t="concept">This is a website concept. The restaurant hasn't approved it yet.</p>
+</footer>
+<dialog id="show"><div class="paper" id="showpaper"></div><button type="button" class="btn" id="closeshow" data-t="close">Close</button></dialog>
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden></div>
+<div class="toast" id="toast" role="status"></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
