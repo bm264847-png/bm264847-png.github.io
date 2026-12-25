@@ -1,6 +1,6 @@
-import { $,$$,RM,measure,ACTIVE,store,jump,TRAY } from './core.js?v=8';
-import { w,lang,setLang,onLang } from './words.js?v=8';
-import { initShelf } from './shelf.js?v=8'; import { initFacts,initInside,initShop } from './blocks.js?v=8'; import { initBox } from './box.js?v=8';
+import { $,$$,RM,measure,ACTIVE,store,jump,TRAY } from './core.js?v=9';
+import { w,lang,setLang,onLang } from './words.js?v=9';
+import { initShelf } from './shelf.js?v=9'; import { initFacts,initInside,initShop } from './blocks.js?v=9'; import { initBox } from './box.js?v=9';
 onLang(()=>{ $$('[data-w]').forEach(e=>e.textContent=w(e.dataset.w)); $$('[data-a]').forEach(e=>e.setAttribute('aria-label',w(e.dataset.a))); const b=$('#lang'); b.textContent=lang==='tr'?'EN':'TR'; b.setAttribute('aria-label',w('other')); b.lang=lang==='tr'?'en':'tr'; });
 if(store.get('kb6lang','en')==='tr') setLang('tr');
 $('#lang').onclick=()=>{ setLang(lang==='tr'?'en':'tr'); store.set('kb6lang',lang); measure(); };

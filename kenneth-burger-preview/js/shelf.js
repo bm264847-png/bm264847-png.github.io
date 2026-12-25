@@ -1,5 +1,5 @@
 // The burger shelf: throw it, swipe it, use the small pictures or the arrows. It only runs while something moves.
-import { BURGERS, SIZES } from './data.js?v=8'; import { $,$$,RM,cl,lerp,G,cut,small,ACTIVE,TRAY,onMeasure,seen } from './core.js?v=8'; import { w,name,power,onLang,PARTS } from './words.js?v=8';
+import { BURGERS, SIZES } from './data.js?v=9'; import { $,$$,RM,cl,lerp,G,cut,small,ACTIVE,TRAY,onMeasure,seen } from './core.js?v=9'; import { w,name,power,onLang,PARTS } from './words.js?v=9';
 export function thumbs(box,on){ box.innerHTML=BURGERS.map((b,i)=>`<button type="button" data-i="${i}" style="--g:${G[b.id][0]}"><img src="${small(i)}" alt="" width="220" height="198" decoding="async"></button>`).join(''); const bs=[...box.children]; bs.forEach((b,i)=>b.onclick=()=>on(i)); onLang(()=>bs.forEach((b,i)=>b.setAttribute('aria-label',name(BURGERS[i])))); return i=>bs.forEach((b,k)=>b.setAttribute('aria-current',k===i)); }
 export function initShelf(open){
   const root=$('#burgers'), track=$('.gs-track',root), vp=$('.gs-vp',root), N=BURGERS.length, T=N*2;

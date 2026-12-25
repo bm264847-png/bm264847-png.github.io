@@ -14,19 +14,19 @@ section,footer{scroll-margin-top:0}
 @media(max-width:860px){.hd-menu{display:flex}}
 #traybox{scroll-margin-top:76px}
 section:focus,footer:focus,.gb-box:focus,.gv-t:focus{outline:none}
-.hd-cart i{transition:transform .3s}.hd-cart i.hit{animation:hit .5s var(--ease)}@keyframes hit{30%{transform:scale(1.7);background:var(--accent)}}
+.hd-cart i{transition:transform .18s}.hd-cart i.hit{animation:hit .5s var(--ease)}@keyframes hit{30%{transform:scale(1.7);background:var(--accent)}}
 /* shelf */
 .gs{--cw:clamp(210px,min(27vw,calc((100svh - 470px)*.74)),400px);touch-action:pan-y}
 .gs-card{cursor:pointer}.gs-media{overflow:visible}.gs-media::after{border-radius:inherit}
 .gs-media::before{top:auto;bottom:24%;height:11%}
-.gs-b{position:absolute;left:50%;top:38.5%;width:calc(var(--cw)*1.02);aspect-ratio:1/.8994;margin:calc(var(--cw)*-.459) 0 0 calc(var(--cw)*-.51);z-index:2;pointer-events:none;transform:scale(.8);transition:transform .8s var(--ease)}
+.gs-b{position:absolute;left:50%;top:38.5%;width:calc(var(--cw)*1.02);aspect-ratio:1/.8994;margin:calc(var(--cw)*-.459) 0 0 calc(var(--cw)*-.51);z-index:2;pointer-events:none;transform:scale(.8);transition:transform .18s var(--ease)}
 .gs-card.on .gs-b{transform:scale(.92)}
 .gs-b img{width:100%;height:100%;-webkit-user-drag:none;transform-origin:50% 60%;will-change:transform}
 .gs-big{font-size:calc(var(--cw)*.25);line-height:1.1;z-index:3;pointer-events:none}.gs-big small{font:700 .3em var(--font-num);margin-left:.25em}
 .gs-kcal{right:var(--s4);display:flex;justify-content:space-between;z-index:1}
-.gs-add{position:absolute;right:12px;bottom:12px;padding:0;width:clamp(44px,calc(var(--cw)*.17),54px);aspect-ratio:1;border-radius:50%;border:0;background:#0a0a0a;color:#fff;font:700 24px/1 var(--font-num);z-index:4;transition:transform .3s var(--ease),background .3s}.gs-add:hover{background:#fff;color:#000}.gs-add:active{transform:scale(.88)}
+.gs-add{position:absolute;right:12px;bottom:12px;padding:0;width:clamp(44px,calc(var(--cw)*.17),54px);aspect-ratio:1;border-radius:50%;border:0;background:#0a0a0a;color:#fff;font:700 24px/1 var(--font-num);z-index:4;transition:transform .18s var(--ease),background .18s}.gs-add:hover{background:#fff;color:#000}.gs-add:active{transform:scale(.88)}
 .gs-cap{text-transform:none}.gs-cap q{quotes:none;font-weight:700;font-size:13px}.gs-cap span{opacity:.7}
-.th{display:flex;gap:6px}.th button{width:46px;height:46px;border-radius:50%;border:1.5px solid transparent;background:var(--g);padding:4px;opacity:.6;transition:opacity .4s,transform .4s var(--ease);display:grid;place-items:center;flex:none}.th img{width:100%;height:100%;object-fit:contain;pointer-events:none}
+.th{display:flex;gap:6px}.th button{width:46px;height:46px;border-radius:50%;border:1.5px solid transparent;background:var(--g);padding:4px;opacity:.6;transition:opacity .18s,transform .18s var(--ease);display:grid;place-items:center;flex:none}.th img{width:100%;height:100%;object-fit:contain;pointer-events:none}
 .th button[aria-current=true]{opacity:1;border-color:#fff;transform:scale(1.12)}.th button:hover{opacity:1}
 @media(min-width:761px){.gs-vp{margin-top:28px}}.gs-pow{--pc:var(--accent);max-width:46ch;min-height:92px}.gs-pow .lbl{opacity:.6;text-transform:none}.gs-pow b{display:block;width:max-content;max-width:100%;margin:5px 0 5px;font:400 clamp(24px,2vw,30px)/1.05 var(--font-display);color:var(--pc);transform-origin:0 60%}.gs-pow p{margin:0;font:400 14px/1.4 var(--font-text);opacity:.85;text-wrap:pretty}
 .gb-p em{font:700 12px/1.35 var(--font-num);color:var(--accent)}.gb-pn{margin:16px 0 0;font:400 13px/1.45 var(--font-text);opacity:.65}
@@ -36,7 +36,7 @@ section:focus,footer:focus,.gb-box:focus,.gv-t:focus{outline:none}
 .gf-it path{}
 /* scale: the beam and pans are plain boxes that only move, so a phone has nothing to redraw */
 .gb-s img{animation-name:drops}@keyframes drops{from{transform:translateY(-30px) scale(.6);opacity:0}}
-.seg{display:grid;grid-template-columns:repeat(3,1fr);padding:4px;border-radius:999px;background:var(--surface);border:1px solid var(--line)}.seg button{border:0;background:none;border-radius:999px;min-height:48px;font:700 13px/1.15 var(--font-num);text-transform:none;transition:background .4s var(--ease),color .3s}.seg small{display:block;font:400 11px var(--font-num);opacity:.7}.seg button[aria-pressed=true]{background:#fff;color:#000}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);padding:4px;border-radius:999px;background:var(--surface);border:1px solid var(--line)}.seg button{border:0;background:none;border-radius:999px;min-height:48px;font:700 13px/1.15 var(--font-num);text-transform:none;transition:background .18s var(--ease),color .18s}.seg small{display:block;font:400 11px var(--font-num);opacity:.7}.seg button[aria-pressed=true]{background:#fff;color:#000}
 /* inside: a tall track, the screen inside it sticks */
 /* box */
 .gb-top{display:flex;gap:var(--s5);align-items:center;margin:0 0 var(--s5);max-width:420px}.gb-top .seg{flex:1}
@@ -72,7 +72,7 @@ dialog[open] .tk{animation:tk .6s var(--ease)}@keyframes tk{from{transform:trans
 .tk .sum{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;font-size:26px;padding:8px 0 2px}.tk .info{margin:4px 0 18px;padding-right:150px;min-height:84px;font-size:12px;line-height:1.5}
 .tk .row{position:relative;display:flex;gap:8px}.tk .row button{flex:1;min-height:50px;border-radius:999px;border:2px solid #0a0a0a;background:none;font:700 14px var(--font-num)}.tk .row .pri{background:#0a0a0a;color:#fbf6ea}
 .tk .st{position:absolute;right:0;bottom:calc(100% + 26px);border:4px solid #e2231a;color:#e2231a;border-radius:10px;padding:6px 12px;font:400 24px/1 var(--font-display);transform:rotate(-11deg);opacity:.86;mix-blend-mode:multiply;pointer-events:none}dialog[open] .st{animation:slam .45s .45s cubic-bezier(.2,.9,.3,1.2) both}@keyframes slam{from{transform:rotate(-30deg) scale(2.6);opacity:0}}
-.cur{transition:width .4s var(--ease),height .4s var(--ease),margin .4s var(--ease),background .4s}
+.cur{transition:width .18s var(--ease),height .18s var(--ease),margin .18s var(--ease),background .18s}
 @media(max-width:1000px){.gc-grid{grid-template-columns:minmax(0,1fr)}.gc-stage{max-width:640px;width:100%;margin-inline:auto}.gc-pick{margin-inline:calc(var(--gutter)*-1);padding-inline:var(--gutter);scrollbar-width:none}.gc-pick::-webkit-scrollbar{display:none}}
 @media(max-width:760px){
  :root{--sec:72px;--f-lead:400 16px/1.5 var(--font-text)}
@@ -122,7 +122,7 @@ dialog[open] .tk{animation:tk .6s var(--ease)}@keyframes tk{from{transform:trans
 /* friendlier letters: sentence case, and figures of one width so prices line up */
 body{font-variant-numeric:tabular-nums}.gb-box header{font-size:15px}.hd-cart,.hd-lang{font-size:14px;font-weight:600}.hd-menu{font-size:15px;font-weight:700}.seg button{font-size:15px;font-weight:600}.gs-cap q{font-size:15px}.gb-p em{font-size:13px;font-weight:600}.gf-note{max-width:70ch}
 /* the quick version: a part slides up a little as it arrives, once, in a fifth of a second. The plain version has none of this. */
-[data-motion=quick] .mv{opacity:0;transform:translateY(24px)}[data-motion=quick] .mv.in{opacity:1;transform:none;transition:opacity .2s ease-out,transform .22s ease-out}
+[data-motion=quick] .mv{opacity:0;transform:translateY(24px)}[data-motion=quick] .mv.in{opacity:1;transform:none;transition:opacity .2s ease-out,transform .18s ease-out}
 /* the shop: a box as big as the picture has to be to fill the card, with the pictures stacked in it */
 .gd{overflow:visible}.gd-lq{display:none}.gw-track{position:relative;min-width:0}
 .gd-card{container-type:size;position:relative;width:100%;max-width:min(440px,60svh);aspect-ratio:3/4;margin-inline:auto;border-radius:28px;overflow:hidden;background:#0a0706;touch-action:manipulation;user-select:none;-webkit-user-select:none}
@@ -153,7 +153,6 @@ body{font-variant-numeric:tabular-nums}.gb-box header{font-size:15px}.hd-cart,.h
 [data-motion=none] *,[data-motion=none] *::before,[data-motion=none] *::after,[data-motion=none] ::backdrop{animation:none!important;transition:none!important}
 @keyframes in{from{opacity:0}}
 [data-motion=quick] dialog[open] .tk{animation:in .16s ease-out}[data-motion=quick] dialog[open] .st,[data-motion=quick] .hd-cart i.hit{animation:none}
-[data-motion=quick] :is(.gs-b,.gs-add,.gs-card,.gs-media,.gb-slots *,.cnt *,button,a){transition-duration:.18s!important;transition-delay:0s!important}
 /* larger system text */
 @media(max-width:700px){.hd-logo{min-width:44px;flex:0 1 auto;height:44px;overflow:hidden;flex-wrap:wrap;align-content:flex-start;justify-content:flex-start;row-gap:12px}.hd-logo img{flex:none;margin-block:3px}.hd-logo span{line-height:44px}.hd-r{flex:none}.gs-cap q,.gs-cap span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gs-cap q{flex:none;max-width:100%}}
 @media(max-height:500px) and (orientation:landscape){.gs-b{top:34%}.gs-big{bottom:3px}}

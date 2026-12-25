@@ -1,5 +1,5 @@
 // The menu as a tray you fill, and the paper ticket. Nothing is ordered, sent or paid.
-import { BURGERS, SIZES } from './data.js?v=8'; import { $,$$,RM,G,TRAY,cut,small,ACTIVE,jump } from './core.js?v=8'; import { w,name,ing,power,size,pick,onLang,lang } from './words.js?v=8'; import { seg3 } from './blocks.js?v=8';
+import { BURGERS, SIZES } from './data.js?v=9'; import { $,$$,RM,G,TRAY,cut,small,ACTIVE,jump } from './core.js?v=9'; import { w,name,ing,power,size,pick,onLang,lang } from './words.js?v=9'; import { seg3 } from './blocks.js?v=9';
 const tl=n=>n.toLocaleString(lang==='tr'?'tr-TR':'en-US')+' TL';
 export function initBox(){ const root=$('#box'), picks=$('.gb-picks'), slots=$('.gb-slots'), exb=$('.gb-ex'), tray=$('#traybox'), msg=t=>$('.gb-msg').textContent=t; let k=0;
   const mark=seg3($('#boxseg'),n=>{ k=n; draw(); });

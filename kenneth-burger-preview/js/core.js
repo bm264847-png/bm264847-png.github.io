@@ -1,5 +1,5 @@
 // Helpers and the ticket that every part shares.
-import { BURGERS, SIZES, EXTRAS, SAUCES, COMBO } from './data.js?v=8';
+import { BURGERS, SIZES, EXTRAS, SAUCES, COMBO } from './data.js?v=9';
 export const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 /* no movement at all: the plain version, and anyone whose phone asks for less motion */
 export const RM=document.documentElement.dataset.motion==='none'||matchMedia('(prefers-reduced-motion: reduce)').matches, LITE=matchMedia('(max-width: 760px)').matches||(navigator.hardwareConcurrency||8)<5;

@@ -1,5 +1,5 @@
 // Every word on the page that isn't a price, in English and Turkish. Prices, burgers and sizes are in data.js.
-import { BURGERS, ING, POWER } from './data.js?v=8';
+import { BURGERS, ING, POWER } from './data.js?v=9';
 export let lang='en'; const subs=[];
 export const onLang=f=>{ subs.push(f); f(); };
 export function setLang(l){ lang=l; document.documentElement.lang=l; subs.forEach(f=>f()); }
