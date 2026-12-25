@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <title>Kenneth Burger</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Kenneth Burger, Ankara: walk in, pick a chair, see the six burgers and write your own ticket.">
 <meta name="theme-color" content="#050303">
 <link rel="icon" href="assets/logo128.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
-<link rel="stylesheet" href="css/main.css"><link rel="stylesheet" href="css/menu.css">
+<link rel="stylesheet" href="css/main.css"><link rel="stylesheet" href="css/menu.css"><link rel="stylesheet" href="css/phone.css" media="(max-width:699px) and (orientation:portrait)">
 </head>
 <body>
 <a class="skip" href="#burgers" data-t="skipTo">Skip to the burgers</a>
@@ -25,6 +25,7 @@
   <div class="view" id="view" hidden><img alt=""></div>
   <div class="lines"><h1 class="big ln on" id="l1" data-h="l1">The grill<br>is lit.</h1><p class="big ln" id="l2" data-h="l2">Come<br>on in.</p><div class="ln" id="l3"><h2 class="big" data-h="l3">Pick a chair.</h2><p data-t="l3p">Tap one and see the view from it.</p></div></div>
   <button type="button" class="btn go" id="go" data-t="enter">Come in</button>
+  <button type="button" class="btn toburgers" id="toburgers" data-t="see6">See the burgers</button>
   <button type="button" class="ghost" id="skip" data-t="skip" hidden>Skip</button>
   <div class="seatcard" id="seatcard" hidden><p class="big" id="seatname"></p><p data-t="noReserve">This does not reserve the table.</p><div class="row"><button type="button" class="btn" id="keep"></button><button type="button" class="ghost" id="stand" data-t="stand">Stand up</button></div></div>
 </section>
@@ -34,7 +35,8 @@
 <section class="fire" id="burgers">
   <h2 class="big rise"><span data-t="b1">Six ways</span><span class="hot" data-t="b2">to stack.</span></h2>
   <div class="show">
-    <button type="button" class="pic" id="pic"><span class="frame"><video id="bfilm" muted loop playsinline preload="none" disablepictureinpicture tabindex="-1"></video><img class="po" id="po" alt=""><img class="ov" id="ov1" alt="" hidden><img class="ov" id="ov2" alt="" hidden><span id="labels" aria-hidden="true"></span><span class="slam" id="slam" aria-hidden="true"></span></span><span class="wait" data-t="loading">Lighting the coals</span></button>
+    <div class="reel" id="reel"><div class="slides" id="slides" aria-hidden="true"></div><button type="button" class="pic" id="pic"><span class="frame"><video id="bfilm" muted loop playsinline preload="none" disablepictureinpicture tabindex="-1"></video><img class="po" id="po" alt=""><img class="ov" id="ov1" alt="" hidden><img class="ov" id="ov2" alt="" hidden><span id="labels" aria-hidden="true"></span><span class="slam" id="slam" aria-hidden="true"></span></span><span class="wait" data-t="loading">Lighting the coals</span></button></div>
+    <div class="arrows"><button type="button" id="prev"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="next"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
     <div class="side">
       <div class="who"><h3 id="bname"></h3><p id="bing"></p></div>
       <div class="sizes" role="radiogroup" id="sizes"></div>
@@ -61,6 +63,7 @@
 </footer>
 <dialog id="show"><div class="paper" id="showpaper"></div><button type="button" class="btn" id="closeshow" data-t="close">Close</button></dialog>
 <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden></div>
+<nav class="bar" id="bar" aria-label="Kenneth Burger"></nav>
 <div class="toast" id="toast" role="status"></div>
 <script type="module" src="js/app.js"></script>
 </body>

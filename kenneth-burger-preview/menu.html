@@ -4,25 +4,27 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <title>Kenneth Burger menu</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="The whole Kenneth Burger menu: six burgers in three sizes, sides and sauces.">
 <meta name="theme-color" content="#050303">
 <link rel="icon" href="assets/logo128.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
-<link rel="stylesheet" href="css/main.css"><link rel="stylesheet" href="css/menu.css">
+<link rel="stylesheet" href="css/main.css"><link rel="stylesheet" href="css/menu.css"><link rel="stylesheet" href="css/phone.css" media="(max-width:699px) and (orientation:portrait)">
 </head>
-<body class="alone">
+<body class="alone" data-view="menu">
 <main class="menu" id="menu"></main>
+<nav class="bar" id="bar" aria-label="Kenneth Burger"></nav>
 <div class="toast" id="toast" role="status"></div>
 <script type="module">
-import { createMenu } from './js/menu.js'; import { BURGERS, SIZES, EXTRAS, SAUCES, COMBO, T } from './js/data.js';
+import { createMenu } from './js/menu.js'; import { createBar } from './js/bar.js'; import { BURGERS, SIZES, EXTRAS, SAUCES, COMBO, T } from './js/data.js';
 const get=(k,d)=>{ try{ return JSON.parse(localStorage.getItem('kb.'+k))??d }catch{ return d } }, set=(k,v)=>{ try{ localStorage.setItem('kb.'+k,JSON.stringify(v)) }catch{} };
 let lang=get('lang2','en')==='tr'?'tr':'en', tray=get('tray',{}); if(!tray||typeof tray!=='object'||Array.isArray(tray)) tray={}; document.documentElement.lang=lang;
 const item=id=>{ const [b,s]=id.split(':'), B=BURGERS.find(x=>x.id===b); if(B&&SIZES[+s]) return {n:lang==='en'&&B.en||B.name,tl:SIZES[+s].tl}; if(id==='combo') return {n:COMBO[lang],tl:COMBO.tl}; const e=[...EXTRAS,...SAUCES].find(x=>x.id===id); return e&&{n:e[lang],tl:e.tl}; }, rows=()=>Object.entries(tray).filter(([k,n])=>n>0&&item(k));
 let tt; const toast=m=>{ const e=document.querySelector('#toast'); e.textContent=m; e.classList.add('on'); clearTimeout(tt); tt=setTimeout(()=>e.classList.remove('on'),1700); };
-createMenu(document.querySelector('#menu'),{ lang:()=>lang, setLang:l=>{ lang=l; set('lang2',l); document.documentElement.lang=l; }, qty:id=>tray[id]||0, count:()=>rows().reduce((a,[,n])=>a+n,0), total:()=>rows().reduce((a,[k,n])=>a+item(k).tl*n,0),
-  add:id=>{ tray[id]=(tray[id]||0)+1; set('tray',tray); toast(T[lang].added(item(id).n)); }, film:id=>location.href='index.html#burger-'+id, tray:()=>location.href='index.html#ticket' });
+const N=()=>rows().reduce((a,[,n])=>a+n,0), bar=createBar(document.querySelector('#bar'),{ lang:()=>lang, on:v=>{ if(v!=='menu') location.href='index.html#'+v; } }); bar.at('menu'); bar.count(N());
+createMenu(document.querySelector('#menu'),{ lang:()=>lang, setLang:l=>{ lang=l; set('lang2',l); document.documentElement.lang=l; bar.words(); }, qty:id=>tray[id]||0, count:N, total:()=>rows().reduce((a,[k,n])=>a+item(k).tl*n,0),
+  add:id=>{ tray[id]=(tray[id]||0)+1; set('tray',tray); bar.count(N()); toast(T[lang].added(item(id).n)); }, film:id=>location.href='index.html#burger-'+id, tray:()=>location.href='index.html#ticket' });
 </script>
 </body>
 </html>
