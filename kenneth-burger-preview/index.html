@@ -5,66 +5,82 @@
 <title>Kenneth Burger</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Kenneth Burger, Ankara: walk in, pick a chair, see the six burgers and write your own ticket.">
-<meta name="theme-color" content="#050303">
+<meta name="description" content="Kenneth Burger, Ankara: six burgers in three sizes. Throw the shelf, pull a burger apart, build your tray and look around the shop.">
+<meta name="theme-color" content="#0a0a0a">
 <link rel="icon" href="assets/logo128.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
-<link rel="stylesheet" href="css/main.css"><link rel="stylesheet" href="css/menu.css"><link rel="stylesheet" href="css/phone.css" media="(max-width:699px) and (orientation:portrait)">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=Rubik+Bubbles&family=Space+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/kenneth.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<a class="skip" href="#burgers" data-t="skipTo">Skip to the burgers</a>
-<header class="nav">
-  <a class="brand" href="#top"><img src="assets/logo128.webp" alt="" width="42" height="42"><span>Kenneth Burger</span></a>
-  <nav aria-label="Site"><button type="button" id="lang" aria-label="Türkçe">TR</button><a href="menu.html" id="openmenu" data-t="menu">Menu</a><a href="#ticket" class="count"><span data-t="ticket">Ticket</span> <b id="count">0</b></a></nav>
-</header>
-<main>
-<section class="open" id="top" aria-label="Kenneth Burger">
-  <div class="room" id="room"></div>
-  <video id="film" muted playsinline preload="auto" disablepictureinpicture tabindex="-1" aria-hidden="true"></video>
-  <div class="view" id="view" hidden><img alt=""></div>
-  <div class="lines"><h1 class="big ln on" id="l1" data-h="l1">The grill<br>is lit.</h1><p class="big ln" id="l2" data-h="l2">Come<br>on in.</p><div class="ln" id="l3"><h2 class="big" data-h="l3">Pick a chair.</h2><p data-t="l3p">Tap one and see the view from it.</p></div></div>
-  <button type="button" class="btn go" id="go" data-t="enter">Come in</button>
-  <button type="button" class="btn toburgers" id="toburgers" data-t="see6">See the burgers</button>
-  <button type="button" class="ghost" id="skip" data-t="skip" hidden>Skip</button>
-  <div class="seatcard" id="seatcard" hidden><p class="big" id="seatname"></p><p data-t="noReserve">This does not reserve the table.</p><div class="row"><button type="button" class="btn" id="keep"></button><button type="button" class="ghost" id="stand" data-t="stand">Stand up</button></div></div>
-</section>
-
-<div class="tape" aria-hidden="true"><div id="tape"></div></div>
-
-<section class="fire" id="burgers">
-  <h2 class="big rise"><span data-t="b1">Six ways</span><span class="hot" data-t="b2">to stack.</span></h2>
-  <div class="show">
-    <div class="reel" id="reel"><div class="slides" id="slides" aria-hidden="true"></div><button type="button" class="pic" id="pic"><span class="frame"><video id="bfilm" muted loop playsinline preload="none" disablepictureinpicture tabindex="-1"></video><img class="po" id="po" alt=""><img class="ov" id="ov1" alt="" hidden><img class="ov" id="ov2" alt="" hidden><span id="labels" aria-hidden="true"></span><span class="slam" id="slam" aria-hidden="true"></span></span><span class="wait" data-t="loading">Lighting the coals</span></button></div>
-    <div class="arrows"><button type="button" id="prev"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="next"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
-    <div class="side">
-      <div class="who"><h3 id="bname"></h3><p id="bing"></p></div>
-      <div class="sizes" role="radiogroup" id="sizes"></div>
-      <div class="buy"><p class="price"><b id="bprice"></b><span id="bkcal"></span></p><button type="button" class="btn" id="add" data-t="add">Stamp my ticket</button></div>
-      <div class="picks" id="picks" role="group"></div>
-      <a class="ghost all" href="menu.html" id="openmenu2" data-t="allH">See the whole menu</a>
-    </div>
+<a class="skip" href="#box" data-w="skip"></a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="wob"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter></svg>
+<header class="hd"><div class="hd-bar">
+  <a class="hd-logo" href="#burgers" data-a="home"><img src="assets/logo128.webp" alt="" width="38" height="38"><span>Kenneth</span></a>
+  <nav class="hd-nav"><a href="#burgers" data-w="nBurgers"></a><a href="#scale" data-w="nSize"></a><a href="#inside" data-w="nInside"></a><a href="#box" data-w="nMenu"></a><a href="#shop" data-w="nShop"></a></nav>
+  <div class="hd-r">
+    <div class="cnt" role="img" data-a="beefAria"><svg class="cnt-ring" viewBox="0 0 36 36" aria-hidden="true"><circle class="bg" cx="18" cy="18" r="14"/><circle class="fg" id="cntring" cx="18" cy="18" r="14"/></svg><span class="cnt-v"><b id="cntv">0</b> <small>/ 240 <i style="font-style:normal" data-w="beef"></i></small></span><span class="cnt-pop" id="cntpop" data-w="beefPop"></span></div>
+    <a class="hd-menu" href="#box" data-w="nMenu"></a>
+    <button type="button" class="hd-lang" id="lang"></button>
+    <a class="hd-cart" href="#traybox"><span data-w="ticket"></span><i id="cart">0</i></a>
   </div>
+</div></header>
+<div class="cur" id="cur" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<main>
+<section class="gs" id="burgers">
+  <div class="gs-top wrap"><h1 class="gs-h"><span data-w="h1a"></span><br><em data-w="h1b"></em></h1><p class="gs-sub" data-w="sub"></p></div>
+  <div class="gs-vp" tabindex="0" role="region" aria-roledescription="carousel" data-a="shelf"><div class="gs-track"></div></div>
+  <div class="gs-ui wrap"><span class="gs-hint lbl" data-w="hint"></span><div class="th" id="shelfth"></div><div class="gs-arw"><button type="button" class="gs-prev" data-a="prev">←</button><button type="button" class="gs-next" data-a="next">→</button></div></div>
 </section>
-
-<section class="write" id="ticket">
-  <div class="say"><h2 class="big rise"><span data-t="t1">Write your</span><span class="hot" data-t="t2">own ticket.</span></h2><p data-t="tP">Tap a box and it gets stamped. Show the ticket at the counter.</p></div>
-  <div class="paper" id="paper"></div>
+<div class="tr" data-transition="bite" aria-hidden="true"></div>
+<section class="gm" id="manifesto">
+  <span class="gm-w gm-w1" aria-hidden="true" data-w="eat"></span><p class="gm-line wrap"></p><span class="gm-w gm-w2" aria-hidden="true" data-w="repeat"></span><div class="gm-cols wrap"></div>
 </section>
-
-<section class="wall" id="look">
-  <h2 class="big rise"><span data-t="w1">Have</span><span class="hot" data-t="w2">a look.</span></h2>
-  <div class="tiles"><img class="t1" src="assets/g_front.webp" alt="" loading="lazy" decoding="async" width="800" height="1100"><img class="t2" src="assets/g_tray.webp" alt="" loading="lazy" decoding="async" width="900" height="760"><img class="t3" src="assets/g_counter.webp" alt="" loading="lazy" decoding="async" width="800" height="800"><img class="t4" src="assets/g_sauce.webp" alt="" loading="lazy" decoding="async" width="800" height="800"><img class="t5" src="assets/g_room.webp" alt="" loading="lazy" decoding="async" width="1400" height="760"></div>
-</section>
-</main>
-<footer class="last">
-  <p class="big rise"><span data-t="e1">Stop scrolling.</span><span class="hot" data-t="e2">Start eating.</span></p>
-  <address><span data-t="where"></span><span data-t="hours"></span></address><p class="small" data-t="prices"></p><p class="small" data-t="concept">This is a website concept. The restaurant hasn't approved it yet.</p>
+<div class="tr" data-transition="crumbs" aria-hidden="true"></div>
+<section class="gf" id="facts" style="--bg:#ffe14a;--ink:#0a0a0a;--accent:#2f5bff"><div class="wrap"><h2 class="gf-h" data-w="facts"></h2><div class="gf-grid"></div><p class="gf-note lbl" data-w="factsNote"></p></div></section>
+<div class="tr" data-transition="wrapper" aria-hidden="true"><div class="tr-l tw tw-a"><small data-w="tear"></small><span data-w="rip"></span></div><div class="tr-l tw tw-b"><small data-w="tear"></small><span data-w="rip"></span></div></div>
+<section class="gc" id="scale"><div class="wrap">
+  <div class="gc-head"><h2 class="gc-h" data-w="scaleH"></h2><p class="gc-lead" data-w="scaleP"></p></div>
+  <div class="gc-grid"><div class="gc-pick" role="group" data-a="choose"></div>
+    <div class="gc-stage" aria-hidden="true"><svg viewBox="0 0 800 560"><g filter="url(#wob)" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"><path d="M400 128V490"/><path d="M290 500Q400 470 510 500"/><path d="M360 128l40-34 40 34"/></g></svg><div class="gc-beam"></div><div class="gc-pan l"></div><div class="gc-pan r"></div></div>
+    <div class="gc-side"><div class="seg" id="scaleseg" role="group" data-a="bySize"></div><p class="gc-verdict" aria-live="polite"></p><p class="gc-kc"></p></div></div>
+</div></section>
+<div class="tr" data-transition="sauce" aria-hidden="true"></div>
+<div class="gv-t" id="inside"><section class="gv">
+  <div class="gv-hit"></div><div class="gv-b" aria-hidden="true"></div>
+  <div class="gv-in wrap"><div class="gv-txt"><h2 data-w="inH"></h2><p data-w="inP"></p></div><div class="th" id="insideth" role="group" data-a="choose"></div><ul class="gv-list"></ul></div>
+  <span class="gv-dot" aria-hidden="true"></span>
+  <svg class="gv-glove" viewBox="0 0 160 100" aria-hidden="true"><g fill="#fff" stroke="#0a0a0a" stroke-width="3.5" stroke-linejoin="round"><rect x="118" y="28" width="34" height="48" rx="11"/><rect x="50" y="62" width="34" height="17" rx="8.5"/><rect x="56" y="74" width="30" height="16" rx="8"/><rect x="62" y="22" width="66" height="60" rx="26"/><rect x="6" y="30" width="76" height="20" rx="10"/><rect x="66" y="10" width="40" height="18" rx="9" transform="rotate(-12 86 19)"/><path d="M92 44v22M103 44v22M114 44v22" fill="none"/></g></svg>
+</section></div>
+<div class="tr" data-transition="overflow" aria-hidden="true"><div class="tr-l to-num"><span>0g</span></div></div>
+<section class="gb" id="box"><div class="wrap">
+  <h2 class="gb-h" data-w="boxH"></h2><p class="gb-lead" data-w="boxP"></p>
+  <div class="gb-wrap"><div><div class="gb-top"><div class="seg" id="boxseg" role="group" data-a="bySize"></div></div><div class="gb-picks"></div><div class="gb-ex"></div></div>
+    <div class="gb-side"><div class="gb-box" id="traybox"><header><span data-w="tray"></span><b class="gb-fill">0 / 12</b></header><div class="gb-slots"></div></div>
+      <div class="gb-sum"><div class="gb-row"><span data-w="sBeef"></span><b class="m gb-beef"></b></div><div class="gb-row"><span data-w="sKcal"></span><b class="gb-kcal"></b></div><div class="gb-row"><span data-w="sTotal"></span><b class="gb-price"></b></div><button type="button" class="gb-cta"></button><p class="gb-msg" role="status"></p></div></div></div>
+</div></section>
+<div class="tr" data-transition="shake" aria-hidden="true"><div class="tr-l ts-bg"></div><div class="tr-l ts-box"><div class="bx"><div class="ts-peek"></div>
+  <svg viewBox="0 0 400 360"><defs><linearGradient id="tsg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff3b2f"/><stop offset="1" stop-color="#ff9a3c"/></linearGradient></defs><rect x="70" y="150" width="260" height="190" rx="18" fill="url(#tsg)" stroke="#0a0a0a" stroke-width="5"/><text x="200" y="262" text-anchor="middle" fill="#0a0a0a" style="font:400 48px var(--font-display)">KENNETH</text><text x="200" y="306" text-anchor="middle" fill="#0a0a0a" style="font:700 14px var(--font-mono)" class="ts-lab"></text></svg>
+  <svg class="ts-lid" viewBox="0 0 284 42"><rect x="2.5" y="2.5" width="279" height="37" rx="14" fill="#ffe14a" stroke="#0a0a0a" stroke-width="5"/></svg></div></div><div class="tr-l ts-puffs"></div></div>
+<section class="gd" id="shop" style="--accent:#ffe14a"><div class="gd-in wrap">
+  <div class="gd-txt"><p class="gd-k lbl" data-w="shopK"></p><h2 class="gd-h" data-w="shopH"></h2><p class="gd-lead" data-w="shopP"></p>
+    <div class="gd-cd"><div><b>10:00–21:30</b><span class="lbl" data-w="wk"></span></div><div><b>12:00–21:00</b><span class="lbl" data-w="sat"></span></div></div>
+    <div class="gd-cta"><button type="button" class="pri gd-peel"></button><a href="https://www.google.com/maps/search/?api=1&query=Kenneth+Burger+Ziya+G%C3%B6kalp+Cd+%C3%87ankaya+Ankara" target="_blank" rel="noopener" data-w="map"></a></div></div>
+  <div class="gd-card"><div class="gd-under"><img class="gd-front" src="assets/open0_p.webp" alt="" loading="lazy" decoding="async"><video muted playsinline preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true"></video><div class="gd-room"></div><span class="gd-tip" data-w="tapChair"></span><div class="gd-view" hidden><img alt=""></div><div class="gd-seat" hidden><h3></h3><p data-w="noRes"></p><div><button type="button" class="pri gd-mine"></button><button type="button" class="gd-stand" data-w="stand"></button></div></div></div>
+    <div class="gd-stick" aria-hidden="true"><div class="gd-face"><span class="gd-q" data-w="pull"></span><span class="lbl" data-w="pullS"></span><span class="lbl gd-ar" data-w="pullA"></span></div></div><div class="gd-flap" aria-hidden="true"></div><div class="gd-grab" aria-hidden="true"></div></div>
+</div></section>
+<div class="tr" data-transition="slice" aria-hidden="true"><div class="tr-l tsl"></div></div>
+<footer class="gz" id="footer"><canvas class="gz-gl" aria-hidden="true"></canvas>
+  <div class="gz-top wrap"><div class="gz-form"><h2 data-w="fH"></h2><p data-w="fP"></p><div class="gz-btn"><button type="button" class="pri" id="footticket" data-w="cta"></button><a href="https://www.google.com/maps/search/?api=1&query=Kenneth+Burger+Ziya+G%C3%B6kalp+Cd+%C3%87ankaya+Ankara" target="_blank" rel="noopener" data-w="map"></a></div></div>
+    <div class="gz-col"><b class="lbl" data-w="fSite"></b><a href="#burgers" data-w="nBurgers"></a><a href="#inside" data-w="nInside"></a><a href="#box" data-w="nMenu"></a><a href="#shop" data-w="nShop"></a></div>
+    <div class="gz-col"><b class="lbl" data-w="fOpen"></b><p data-w="wk"></p><p>10:00–21:30</p><p style="margin-top:12px" data-w="sat"></p><p>12:00–21:00</p></div></div>
+  <p class="gz-word" aria-hidden="true">KENNETH</p>
+  <div class="gz-bot wrap"><span data-w="concept"></span><span data-w="factsNote"></span><span data-w="shove"></span></div>
 </footer>
-<dialog id="show"><div class="paper" id="showpaper"></div><button type="button" class="btn" id="closeshow" data-t="close">Close</button></dialog>
-<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden></div>
-<nav class="bar" id="bar" aria-label="Kenneth Burger"></nav>
-<div class="toast" id="toast" role="status"></div>
-<script type="module" src="js/app.js"></script>
+</main>
+<dialog id="tk" aria-labelledby="tkh"><div class="tk"><header><img src="assets/logo128.webp" alt="" width="46" height="46"><div><h2 id="tkh" data-w="tkH"></h2><p data-w="tkShow"></p></div></header><ul></ul><div class="sum"><span data-w="sTotal"></span><span id="tksum"></span></div><p class="info"></p><div class="row"><button type="button" class="pri" id="tkclose" data-w="close"></button><button type="button" id="tkclear" data-w="clear"></button></div><span class="st" data-w="stamp" aria-hidden="true"></span></div></dialog>
+<script type="module" src="js/main.js"></script>
 </body>
 </html>
