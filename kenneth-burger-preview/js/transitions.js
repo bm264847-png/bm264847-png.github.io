@@ -1,5 +1,5 @@
 // The seven scroll transitions. Bite, crumbs, sauce and the burst are painted on one light canvas; the rest only move ready-made layers.
-import { BURGERS } from './data.js'; import { $,$$,LITE,RM,VW,VH,cl,lerp,seg,eo,eio,transition,onMeasure,top,G,ACTIVE,TRAY,small,COUNT } from './core.js'; import { w,onLang,lang } from './words.js';
+import { BURGERS } from './data.js?v=7'; import { $,$$,LITE,RM,VW,VH,cl,lerp,seg,eo,eio,transition,onMeasure,top,G,ACTIVE,TRAY,small,COUNT } from './core.js?v=7'; import { w,onLang,lang } from './words.js?v=7';
 const face=()=>getComputedStyle(document.documentElement).getPropertyValue('--font-display');
 const big=(c,t,x,y,s,col,rot=0,a=1)=>{ if(a<=0) return; c.save(); c.globalAlpha=a; c.translate(x,y); c.rotate(rot); c.font=`400 ${s}px 'Rubik Bubbles',system-ui,sans-serif`; c.textAlign='center'; c.textBaseline='middle'; c.fillStyle=col; c.fillText(t,0,s*.04); c.restore(); };
 const fit=(t,W,H)=>Math.min(W*.92/(t.length*.72),H*.5);

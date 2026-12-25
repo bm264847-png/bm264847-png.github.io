@@ -1,5 +1,5 @@
 // The big words, the board numbers, the scale, the pulled-apart burger, the shop door and the footer.
-import { BURGERS, SIZES } from './data.js'; import { $,$$,RM,LITE,VW,VH,cl,seg,eio,top,onMeasure,onScroll,follow,seen,snap,jump,G,cut,small,ACTIVE,TRAY } from './core.js'; import { w,name,size,onLang,COLS,LINE,FACTS,PARTS } from './words.js'; import { thumbs } from './shelf.js';
+import { BURGERS, SIZES } from './data.js?v=7'; import { $,$$,RM,LITE,VW,VH,cl,seg,eio,top,onMeasure,onScroll,follow,seen,snap,jump,G,cut,small,ACTIVE,TRAY } from './core.js?v=7'; import { w,name,size,onLang,COLS,LINE,FACTS,PARTS } from './words.js?v=7'; import { thumbs } from './shelf.js?v=7';
 export function initWords(){ const root=$('#manifesto');
   const IC={hand:'<path d="M14 26V12a3 3 0 0 1 6 0v10M20 22V8a3 3 0 0 1 6 0v14M26 22V10a3 3 0 0 1 6 0v14M32 24v-8a3 3 0 0 1 6 0v14c0 9-6 15-14 15s-12-4-15-10l-4-8a3 3 0 0 1 5-3l4 5"/>',flex:'<path d="M6 40c3-9 9-13 17-12M8 40c7 5 22 5 31-3 5-5 4-13-2-15-4-1-7 2-9 5M23 28c-2-7-2-13 2-17l5-3c2 0 3 2 2 4l-5 5"/>',flame:'<path d="M24 44c-8 0-13-6-13-13 0-8 7-12 8-20 4 3 6 7 6 11 2-2 3-5 3-8 6 5 9 11 9 17 0 7-5 13-13 13z"/>'};
   const icon=(k,c='')=>`<svg class="gm-ic ${c}" viewBox="0 0 48 48" aria-hidden="true" style="filter:url(#wob)">${IC[k]}</svg>`;

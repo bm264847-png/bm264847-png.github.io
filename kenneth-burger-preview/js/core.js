@@ -1,5 +1,5 @@
 // Helpers, scroll tracking, the full-screen drawing layer, and the ticket that every part shares.
-import { BURGERS, SIZES, EXTRAS, SAUCES, COMBO } from './data.js';
+import { BURGERS, SIZES, EXTRAS, SAUCES, COMBO } from './data.js?v=7';
 export const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 export const RM=matchMedia('(prefers-reduced-motion: reduce)').matches, LITE=matchMedia('(max-width: 760px)').matches||(navigator.hardwareConcurrency||8)<5;
 export const cl=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t, seg=(p,a,b)=>cl((p-a)/(b-a),0,1), eo=t=>1-Math.pow(1-t,3), eio=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
