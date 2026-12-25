@@ -1,5 +1,5 @@
 // The burger shelf: throw it, swipe it, use the small pictures or the arrows. It only runs while something moves.
-import { BURGERS, SIZES } from './data.js'; import { $,$$,RM,cl,lerp,G,cut,small,ACTIVE,TRAY,onMeasure,seen } from './core.js'; import { w,name,onLang,PARTS } from './words.js';
+import { BURGERS, SIZES } from './data.js'; import { $,$$,RM,cl,lerp,G,cut,small,ACTIVE,TRAY,onMeasure,seen } from './core.js'; import { w,name,power,onLang,PARTS } from './words.js';
 export function thumbs(box,on){ box.innerHTML=BURGERS.map((b,i)=>`<button type="button" data-i="${i}" style="--g:${G[b.id][0]}"><img src="${small(i)}" alt="" width="220" height="198" decoding="async"></button>`).join(''); const bs=[...box.children]; bs.forEach((b,i)=>b.onclick=()=>on(i)); onLang(()=>bs.forEach((b,i)=>b.setAttribute('aria-label',name(BURGERS[i])))); return i=>bs.forEach((b,k)=>b.setAttribute('aria-current',k===i)); }
 export function initShelf(open){
   const root=$('#burgers'), track=$('.gs-track',root), vp=$('.gs-vp',root), N=BURGERS.length, T=N*2;
@@ -7,10 +7,13 @@ export function initShelf(open){
   const cards=$$('.gs-card',track), imgs=cards.map(c=>$('.gs-b',c)); let step=0,L=0,pos=0,target=0,drag=null,vel=0,last=0,active=-1,on=false,t0=0,tilt=0,X=[];
   onLang(()=>cards.forEach((c,k)=>{ const b=BURGERS[k%N]; $('q',c).textContent=name(b); $('.gs-cap span',c).textContent=PARTS(b.id)[0][1]; $('.gs-add',c).setAttribute('aria-label',`${w('add1')}: ${name(b)}`); }));
   const mark=thumbs($('#shelfth'),i=>{ let d=i-(((Math.round(target/step)%N)+N)%N); if(d>N/2)d-=N; if(d<-N/2)d+=N; go(d); });
+  const pw=$('.gs-pow',root), pt=$('b',pw), pp=$('p',pw); let pa=null;
+  const say=i=>{ const b=BURGERS[i],t=power(b); pt.textContent=t[0]; pp.textContent=t[1]; pw.style.setProperty('--pc',G[b.id][2]); if(RM) return; pa&&pa.cancel(); pa=pt.animate([{transform:'scale(.7) rotate(-5deg)',opacity:0},{transform:'scale(1.06) rotate(1deg)',opacity:1,offset:.6},{transform:'none',opacity:1}],{duration:380,easing:'cubic-bezier(.3,1.3,.5,1)'}); };
+  onLang(()=>{ if(active>=0) say(active); });
   const wake=()=>{ if(!on){ on=true; t0=performance.now(); requestAnimationFrame(frame); } };
   const go=d=>{ target=(Math.round(target/step)+d)*step; wake(); };
   let cw=0,vw=0,ow=-1; const arw=$('.gs-arw',root), ui=$('.gs-ui',root); onMeasure(()=>{ const home=innerWidth<=760?vp:ui; if(arw.parentNode!==home) home.append(arw); const c=cards[0].offsetWidth,v=vp.clientWidth; if(c===cw&&v===vw) return; const n=step?Math.round(target/step):0; cw=c; vw=v; step=cw+parseFloat(getComputedStyle(root).getPropertyValue('--gap')||24)*(1); if(!step||isNaN(step)) step=cw+24; L=T*step; target=pos=last=n*step; place(); });
-  function place(){ const c=vw/2-cw/2; cards.forEach((e,k)=>{ let x=((k*step-pos)%L+L)%L; if(x>L/2) x-=L; X[k]=x; const far=Math.abs(x)>vw; if(e._far!==far){ e._far=far; e.style.visibility=far?'hidden':''; } if(!far) e.style.transform=`translate3d(${c+x}px,0,0)`; }); const a=((Math.round(pos/step)%N)+N)%N; const near=X.findIndex(x=>Math.abs(x)<step/2); if(near!==ow){ ow=near; cards.forEach((e,k)=>e.classList.toggle('on',k===near)); } if(a!==active){ active=a; mark(a); ACTIVE.set(a); } }
+  function place(){ const c=vw/2-cw/2; cards.forEach((e,k)=>{ let x=((k*step-pos)%L+L)%L; if(x>L/2) x-=L; X[k]=x; const far=Math.abs(x)>vw; if(e._far!==far){ e._far=far; e.style.visibility=far?'hidden':''; } if(!far) e.style.transform=`translate3d(${c+x}px,0,0)`; }); const a=((Math.round(pos/step)%N)+N)%N; const near=X.findIndex(x=>Math.abs(x)<step/2); if(near!==ow){ ow=near; cards.forEach((e,k)=>e.classList.toggle('on',k===near)); } if(a!==active){ active=a; mark(a); say(a); ACTIVE.set(a); } }
   function frame(n){ const dt=Math.min(.05,(n-t0)/1000); t0=n; if(!drag) pos+=(target-pos)*(RM?1:1-Math.exp(-5.5*dt)); const v=pos-last; last=pos; place(); if(!RM){ tilt=lerp(tilt,cl(v*.55,-16,16),1-Math.exp(-7*dt)); track.style.setProperty('--tilt',tilt.toFixed(2)); imgs.forEach((m,k)=>{ if(!cards[k]._far) m.style.rotate=tilt.toFixed(2)+'deg'; }); }
     if(drag||Math.abs(target-pos)>.2||Math.abs(tilt)>.05) requestAnimationFrame(frame); else { pos=last=target; tilt=0; place(); imgs.forEach(m=>m.style.rotate=''); on=false; } }
   $('.gs-prev',root).onclick=()=>go(-1); $('.gs-next',root).onclick=()=>go(1);

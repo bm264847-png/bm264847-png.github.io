@@ -1,5 +1,5 @@
 // Every word on the page that isn't a price, in English and Turkish. Prices, burgers and sizes are in data.js.
-import { BURGERS, ING } from './data.js';
+import { BURGERS, ING, POWER } from './data.js';
 export let lang='en'; const subs=[];
 export const onLang=f=>{ subs.push(f); f(); };
 export function setLang(l){ lang=l; document.documentElement.lang=l; subs.forEach(f=>f()); }
@@ -7,14 +7,16 @@ export const w=k=>W[k][lang==='tr'?1:0];
 export const pick=a=>a[lang==='tr'?1:0];
 export const name=b=>lang==='tr'?b.name:(b.en||b.name);
 export const ing=b=>ING[b.id][lang==='tr'?0:1];
+export const power=b=>pick(POWER[b.id]);
 export const size=k=>pick([['Single','Tek'],['Double','Çift'],['Triple','Üçlü']][k]);
 const W={
  skip:['Skip to the menu','Menüye geç'], home:['Kenneth Burger, back to the top','Kenneth Burger, başa dön'],
  nBurgers:['Burgers','Burgerler'], nInside:['Inside','İçinde ne var'], nSize:['Size','Boy'], nMenu:['Menu','Menü'], nShop:['The shop','Dükkân'], ticket:['Ticket','Fiş'],
  beef:['g beef','g et'], beefPop:['+40 g beef','+40 g et'], beefAria:['Beef scrolled past so far','Şu ana kadar kaydırılan et'],
- h1a:['80 grams of beef.','80 gram et.'], h1b:['Zero sadness.','Sıfır hüzün.'], sub:['Six burgers, straight off the board. Grab the shelf and throw it.','Panodaki altı burger. Rafı tut, savur.'],
+ h1a:['80 grams of beef.','80 gram et.'], h1b:['Zero sadness.','Sıfır hüzün.'], sub:['Six burgers, six superpowers, zero proof. Throw the shelf.','Altı burger, altı süper güç, sıfır kanıt. Rafı savur.'],
  shelf:['Burger shelf, use the left and right arrow keys','Burger rafı, sol ve sağ ok tuşlarını kullan'], hint:['drag the shelf, tap a burger to open it','rafı sürükle, açmak için burgere dokun'],
  prev:['Previous burger','Önceki burger'], next:['Next burger','Sonraki burger'], add1:['Add to my ticket','Fişime ekle'],
+ powE:['Eat it and you get','Yersen kazanacağın güç'], powM:['Power','Gücü'], powT:['Side effects','Yan etkiler'], powN:['None of this has been tested. By anyone. Ever. It is a burger.','Bunların hiçbiri test edilmedi. Hiç kimse tarafından. Bu bir burger.'],
  nom:['NOM','HAM'], eat:['EAT','YE'], repeat:['REPEAT','YİNE YE'],
  facts:['What the board says.','Panoda ne yazıyor.'], factsNote:['Numbers from the menu board. Prices valid from 1 August 2026, all taxes included.','Rakamlar menü panosundan. Fiyatlar 1 Ağustos 2026\'dan itibaren geçerli, tüm vergiler dahil.'],
  rip:['RIP!','CART!'], tear:['tear here','buradan yırt'],
